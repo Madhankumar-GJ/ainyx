@@ -1,0 +1,144 @@
+========================================================================
+SYSTEM SPECIFICATION & ARCHITECTURAL CONTEXT DOCUMENT FOR AI AGENTS
+File: SYSTEM_CONTEXT_SPEC.txt
+Target: LLM Context Hydration, Automated Code Gen, and Iterative Refinement
+========================================================================
+
+[1. CODEBASE SUMMARY & INTENT]
+------------------------------------------------------------------------
+Project Name: Ainyx Architecture Studio
+Runtime Paradigm: 100% Client-Side Rendered (CSR), Single Page App (SPA)
+Core Utility: An interactive, telemetry-driven multi-tenant cloud 
+              infrastructure topology visualization canvas workspace.
+Key Behaviors: 
+  - Dynamic async state loading and caching via TanStack Query.
+  - Interactive multi-node canvas charting via @xyflow/react.
+  - Dynamic node mutations bypass full parent frame-redraws through direct 
+    pointer reference manipulation (memory mutation tracking).
+  - Client-side mock network interception utilizing Mock Service Worker (MSW).
+  - Runtime responsive dark/light mode syncing via DOM MutationObservers.
+
+[2. VERIFIED ROOT DIRECTORY MAP]
+------------------------------------------------------------------------
+The following clean project tree reflects the exact structure of your 
+workspace (ignoring deeply nested third-party node_modules/ sub-packages):
+
+.
+├── components.json          # Shadcn UI design system layout configs
+├── tsconfig.app.json        # Strict compilation parameters & aliases
+├── vite.config.ts           # Bundler rules, asset chunking & style bridges
+├── vercel.json             # Vercel production router rewrite script
+├── public/
+│   ├── favicon.svg          # Application shortcut brand icon
+│   ├── icons.svg            # Vector spritesheet tracking
+│   └── mockServiceWorker.js # Core MSW operational worker script
+└── src/
+    ├── App.css              # Legacy structural page sheets
+    ├── App.tsx              # Base Studio container cockpit orchestration window
+    ├── index.css            # Tailwind v4 color configurations & custom inputs
+    ├── main.tsx             # System setup, query contexts, and active production worker hooks
+    ├── assets/
+    │   ├── hero.png         # Staging presentation layouts
+    │   ├── react.svg        # Core framework indicator vector
+    │   └── vite.svg         # Build pipeline descriptor vector
+    ├── components/
+    │   ├── graph/
+    │   │   ├── CloudNode.tsx   # Custom Oklch node monitoring canvas UI block
+    │   │   └── FlowCanvas.tsx  # Centralized infinite canvas viewport wrapper
+    │   ├── layout/          # Staging area for wrapper templates
+    │   └── ui/
+    │       ├── badge.tsx       # Mini structural indicator cells
+    │       ├── button.tsx      # Core click response triggers
+    │       ├── input.tsx       # Dynamic numeric data selectors
+    │       ├── sheet.tsx       # Sliding sidebar configuration panel
+    │       ├── slider.tsx      # Shadcn template ranges
+    │       └── tabs.tsx        # Toggle context switch arrays
+    ├── lib/
+    │   └── utils.ts            # Dynamic atomic string mixers (cn wrapper using clsx)
+    ├── mocks/
+    │   ├── browser.ts          # Client-side worker assembly engine instance
+    │   └── handlers.ts         # Mock route backend JSON operational schemas
+    └── store/
+        └── useAppStore.ts      # Global application state management store (Zustand)
+
+[3. TECHNICAL DEPLOYMENT SPECIFICATIONS]
+------------------------------------------------------------------------
+To ensure AI models rewrite, patch, or build this codebase successfully on 
+production servers (Vercel/Netlify), the following configurations MUST be 
+preserved across any code generations:
+
+3.1 Package Manifest Sync (package.json / package-lock.json v3)
+  - Framework Base: React v19.2.6 & React-DOM v19.2.6
+  - TypeScript Spec: v6.0.2 compiler target, utilizing composite build execution
+  - Core Rendering Matrix: @xyflow/react v12.11.0
+  - Caching Pipeline: @tanstack/react-query v5.101.0
+  - Style Preprocessor: Tailwind CSS v4.3.1 (Rethought engine running on PostCSS)
+  - API Network Capture: msw v2.14.6 (Service worker orchestration)
+
+3.2 Core Module Resolution & Path Aliases (tsconfig.app.json)
+  - Module Resolution Strategy: "bundler" (delegates resolution steps to Vite)
+  - Strict Rules Enforced: "noUnusedLocals": true, "noUnusedParameters": true
+  - Path Mappings Matrix: "@/*" maps directly to "./src/*"
+  - Import Typing Discipline: "verbatimModuleSyntax": true. 
+    CRITICAL FOR AI: Type references MUST be explicitly extracted using 
+    `import type { X } from 'y'` to ensure safe tree-shaking compilation.
+
+3.3 Bundler Optimization Rules (vite.config.ts)
+  - Path Mapping Bridge: Employs `path.resolve(__dirname, './src')` inside 
+    the resolve.alias configuration layer.
+  - Styling Bridge: Injects `@tailwindcss/postcss` explicitly into the CSS 
+    PostCSS plugin tree.
+  - Chunk Chunking & Split Matrix: Segmented to isolate massive visual modules 
+    from core code scripts to stop cloud execution compilation time-outs:
+    * manualChunks.canvas -> ['@xyflow/react']
+    * manualChunks.query  -> ['@tanstack/react-query']
+
+3.4 Production Single-Page Routing (SPA Override Layers)
+  - Vercel CDNs: Target file "vercel.json" must contain absolute fallback rewrites:
+    { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+  - Netlify CDNs: Target file "public/_redirects" must handle rewrites:
+    /* /index.html 200
+
+[4. SYSTEM SCHEMAS & DATA STRUCTURES]
+------------------------------------------------------------------------
+AI models extending this application must tightly respect the established JSON 
+payload structures and typing protocols:
+
+4.1 Custom Infrastructure Node Telemetry (CustomCloudNodeData Schema)
+interface CustomCloudNodeData {
+  name: string;                       // Primary identifying string label
+  icon: string;                       // Layout asset map index (database|github|mongodb|redis)
+  cpu: number;                        // Computing processing overhead percentage
+  memory: number;                     // Active memory consumption matrix percentage
+  disk: number;                       // Storage space allocation footprint percentage
+  region: string;                     // Structural cloud geographical provider zone
+  price: string;                      // Hourly operation cost metric string
+  value: number;                      // Current system baseline utilization metric percentage
+  statusType?: 'success' | 'warning'; // Operational monitoring health state token
+  statusText?: string;                // Telemetry status description label
+  vendor?: 'AWS' | 'GitHub';          // Target infrastructure environment flag
+}
+
+4.2 MSW Server Mock Endpoints (src/mocks/handlers.ts & browser.ts)
+  - GET /api/apps -> Array tracking metadata profiles: Array<{ id: string, name: string }>
+  - GET /api/apps/:appId/graph -> Structure returns matching topologies: { nodes: Node[], edges: Edge[] }
+  - CRITICAL INTERCEPTION PATCH FOR PRODUCTION SHOWCASE:
+    To run code live in front of reviewers, MSW must run in production. 
+    The entry layer (`src/main.tsx`) forces the Service Worker to run 
+    by pointing the relative endpoint fallback rules directly to the root:
+    worker.start({ serviceWorker: { url: '/mockServiceWorker.js' } })
+
+[5. INSTRUCTIONS FOR DOWNSUBSTREAM AI MODELS]
+------------------------------------------------------------------------
+When processing code edits on this repo:
+1. DO NOT change OKLCH styling syntax inside `index.css`. The application uses 
+   high-precision OKLCH colors, which are dynamically evaluated in real-time.
+2. DO NOT strip out the custom MutationObserver from `CloudNode.tsx`. It is 
+   the only system bridging the standard application theme toggle with 
+   the non-standard internal SVG canvas rendering containers.
+3. DO NOT change the direct pointer reference assignment rule inside 
+   `CloudNode.tsx` (`data.value = bounded`). It allows the range input tracking 
+   to modify active cached application scopes cleanly without triggering 
+   expensive recursive parent frame cycles.
+4. If refactoring paths, always respect shadcn config bindings (`@/components/ui`, `@/lib/utils`).
+========================================================================
